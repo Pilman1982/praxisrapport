@@ -181,3 +181,6 @@ with sync_playwright() as p:
     ok2("keine JavaScript-Fehler", not errs, errs); c.close(); b.close()
 print("\n".join(res2)); print(sum(x.startswith("OK") for x in res2), "von", len(res2))
 with open(R/"tests"/"Testprotokoll_DailyGrades.txt", "a", encoding="utf-8") as f: f.write("\nNachtrag 08.10.2026\n" + "\n".join(res2) + "\n")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res + res2) else 0)

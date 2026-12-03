@@ -29,3 +29,6 @@ with sync_playwright() as p:
     b.close()
 print("\n".join(res)); print(sum(r.startswith("OK") for r in res),"von",len(res))
 open(R/"tests"/"Testprotokoll_Startlink.txt","w",encoding="utf-8").write("PRUEFUNG STARTLINK 05.10.2026\n\n"+"\n".join(res)+"\n")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

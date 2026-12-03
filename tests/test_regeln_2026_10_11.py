@@ -124,3 +124,6 @@ with sync_playwright() as p:
 bad = [r for r in res if r.startswith("FEHLER")]
 (R/"tests"/"Testprotokoll_Regeln_2026-10-11.txt").write_text("\n".join(res) + "\n\n%d von %d\n" % (len(res) - len(bad), len(res)), encoding="utf-8")
 print("\n".join(res)); print("%d von %d" % (len(res) - len(bad), len(res)))
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

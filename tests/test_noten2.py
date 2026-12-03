@@ -69,6 +69,9 @@ with sync_playwright() as p:
     dialogs = []; pg.on("dialog", lambda dg: (dialogs.append(dg.message), dg.accept() if ACCEPT[0] else dg.dismiss()))
     ACCEPT = [True]
     pg.goto(U + "mein.html")
+    # mein.html zeichnet erst nach dem Lesen aus IndexedDB: auf den Knopf warten statt sofort zu zaehlen
+    try: pg.wait_for_selector("#main .btn.pri", timeout=5000)
+    except Exception: pass
     ok("mein.html: ohne Paket Hinweis zum Laden", pg.locator("#main .btn.pri").count() == 1)
     pg.set_input_files("#file", files=[{"name":"Semesterpaket.json","mimeType":"application/json","buffer":json.dumps(d).encode()}]); pg.wait_for_timeout(400)
     pg.reload(); pg.wait_for_timeout(400)
@@ -179,3 +182,6 @@ with sync_playwright() as p:
 srv.shutdown()
 print("\n".join(res)); print(sum(x.startswith("OK") for x in res), "von", len(res))
 (R/"tests"/"Testprotokoll_Noten2.txt").write_text("PRUEFUNG NOTEN 2.0 (Datum, Noten, Fotos, Semesterpaket) %s\n\n" % datetime.date.today().strftime("%d.%m.%Y") + "\n".join(res) + "\n", encoding="utf-8")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)
