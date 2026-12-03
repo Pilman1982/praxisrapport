@@ -94,3 +94,6 @@ out = R / "tests" / "Testprotokoll_Abnahme_2026-10-31.txt"
 txt = "Testprotokoll Daily Grades: Befunde der Abnahme 31.10.2026\n" + "\n".join(res) + "\n\n%d von %d Pruefungen bestanden\n" % (
     sum(1 for r in res if r.startswith("OK")), len(res))
 out.write_text(txt, encoding="utf-8"); print(txt)
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

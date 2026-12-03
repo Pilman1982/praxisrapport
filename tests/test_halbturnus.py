@@ -39,3 +39,6 @@ with sync_playwright() as p:
     b.close()
 print("\n".join(res)); n = sum(x.startswith("OK") for x in res); print(n, "von", len(res))
 (R/"tests"/"Testprotokoll_Halbturnus.txt").write_text("PRUEFUNG HALBTURNUS 05.10.2026\n\n" + "\n".join(res) + "\n", encoding="utf-8")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

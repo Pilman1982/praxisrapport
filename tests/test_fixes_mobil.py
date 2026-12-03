@@ -323,3 +323,6 @@ with sync_playwright() as p:
 srv.shutdown()
 print("\n".join(res)); print(sum(x.startswith("OK") for x in res), "von", len(res))
 (R/"tests"/"Testprotokoll_Fixes_Mobil.txt").write_text("PRUEFUNG KORREKTUREN MOBIL UND STARTSEITE %s\n\n" % datetime.date.today().strftime("%d.%m.%Y") + "\n".join(res) + "\n\n%d von %d\n" % (sum(x.startswith("OK") for x in res), len(res)), encoding="utf-8")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

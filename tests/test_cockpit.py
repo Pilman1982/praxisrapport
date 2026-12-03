@@ -119,3 +119,6 @@ with sync_playwright() as p:
     b.close()
 print(res[-1])
 (R/"tests"/"Testprotokoll_Cockpit.txt").write_text("PRUEFUNG COCKPIT 05.10.2026\n\n" + "\n".join(res) + "\n%d von %d bestanden.\n" % (sum(x.startswith("OK") for x in res), len(res)), encoding="utf-8")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in res) else 0)

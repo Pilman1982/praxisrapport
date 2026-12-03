@@ -30,3 +30,6 @@ with sync_playwright() as p:
 lines=[("OK      " if o[3] else "FEHLER  ")+"%s: %s %s"%(o[0],o[1],o[2]) for o in out]
 print("\n".join(lines))
 open(R/"tests"/"Testprotokoll_Harmonisierung.txt","a",encoding="utf-8").write("\nZUSAMMENFUEHREN (Rapport A -> leere Datei B)\n"+"\n".join(lines)+"\n")
+
+# Fehlercode fuer Aufrufer (tests/alle_tests.py): 1, sobald eine Pruefung FEHLER meldet
+raise SystemExit(1 if any(str(x).startswith("FEHLER") for x in lines) else 0)

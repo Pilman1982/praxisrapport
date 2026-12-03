@@ -62,6 +62,7 @@ testdaten/    erfundene Testklasse
 
 ```
 python3 build.py                    # baut docs/
+python3 tests/alle_tests.py         # alle Testreihen nacheinander, Übersicht am Schluss, Fehlercode 1 bei einem FEHLER
 python3 tests/test_harmonize.py     # Namensliste, Klassen, Meldezeile
 python3 tests/test_merge.py         # Zusammenführen
 python3 tests/test_startlink.py     # Startlinks
@@ -229,3 +230,9 @@ Behoben (`src/_sync.js`, wird von `tools/sync_handoff.py` mit `src/_handoff.js` 
 Stand 20.11.2026: 959 Prüfungen in 21 Testreihen bestanden (neu `tests/test_gemeinsamer_stand.py`, 51 Prüfungen; in `test_noten2.py` und
 `test_personas.py` erwarten die Fälle «anderes Paket laden» jetzt: keine Rückfrage, erneut öffnen bringt die Daten zurück).
 
+
+## Testlauf vor der Integration (03.12.2026)
+- Alle Testreihen enden jetzt mit Fehlercode 1, sobald eine Prüfung «FEHLER» meldet (vorher nur 4 von 21; ein Fehler fiel so nicht auf).
+- Neu `tests/alle_tests.py`: startet alle Reihen nacheinander und zeigt am Schluss eine Übersicht.
+- `test_noten2`: «mein.html ohne Paket» wartet auf den Knopf. Die Seite zeichnet erst nach dem Lesen aus IndexedDB; der Test prüfte manchmal zu früh (Fehler im Test, nicht in der App).
+- Stand: 959 Prüfungen in 21 Testreihen bestanden. `node --check` über alle gebauten Seiten und `pyflakes` ohne Befunde; keine `console.log`, keine TODO, keine temporären Dateien.
