@@ -1,0 +1,61 @@
+Testprotokoll Suche «Wo ist …?» (06.12.2026)
+
+OK      Cockpit: Semesterpakete erzeugt                                    8
+OK      Jedes Semesterpaket enthaelt das Verzeichnis                       
+OK      Verzeichnis: alle 30 Studierenden                                  30
+OK      Verzeichnis ohne Fotos und E-Mail                                  
+OK      Lea Ammann: 10 Kuechentage The Essence, letzter Tag Exam           ['2026-10-27', 'kueche', 'The Essence', '', 1]
+OK      Lea Ammann: 10 Servicetage danach                                  [['2026-10-28', 'service', 'The Essence', '', 0]]
+OK      Nickname und Klasse im Verzeichnis                                 {'n': 'Ammann', 'v': 'Lea', 'k': '<b>Lee</b>', 'c': 'HFD', 'e': [['2026-10-12', 'kueche', 'The Essence', '', 0], ['2026-10-13', 'k
+OK      Tagesplan: Ort und Schicht pro Tag uebernommen                     [['2026-10-12', 'kueche', 'Umami', 'CS1', 0], ['2026-10-13', 'kueche', 'Patisserie', 'OC', 0]]
+OK      Wechsel: vor dem Datum Stammort, ab dem Datum zweites Restaurant   [['2026-11-09', 'service', 'Da Fortunat'], ['2026-11-10', 'service', 'Da Fortunat'], ['2026-11-11', 'service', 'Da Fortunat'], ['2
+OK      Cockpit: keine JavaScript-Fehler                                   []
+OK      [1280] ohne Paket keine Suche                                      
+OK      [1280] Suchfeld oben auf der Startseite                            
+OK      [1280] Suche nach Nachname klein geschrieben                       1
+OK      [1280] Heute (Mi 14.10.2026): Küche · The Essence                  <b>Lee</b>
+Lea AmmannHFD
+HEUTE · MI 14.10.
+Küche · The Essence
+Do 15.10.Küche · The Essence
+Mo 19.10.Küche · The Essence
+Di 20.10.
+OK      [1280] Nickname als Text, nicht als HTML                           
+OK      [1280] Suche nach Nickname findet die Person                       
+OK      [1280] Vorname und Nachname zusammen (Teilwörter)                  1
+OK      [1280] Akzente egal                                                
+OK      [1280] Kein Treffer: Meldung                                       
+OK      [1280] Viele Treffer: höchstens 12 Karten und Hinweis              12
+OK      [1280] kein seitliches Scrollen                                    
+OK      [1280] Sprachwechsel: Suchtext bleibt, Englisch                    
+OK      [1280] Thai: Bereich übersetzt                                     
+OK      [1280] Rapport öffnen bleibt erreichbar                            
+OK      [1280] keine JavaScript-Fehler                                     []
+OK      [360] ohne Paket keine Suche                                       
+OK      [360] Suchfeld oben auf der Startseite                             
+OK      [360] Suche nach Nachname klein geschrieben                        1
+OK      [360] Heute (Mi 14.10.2026): Küche · The Essence                   <b>Lee</b>
+Lea AmmannHFD
+HEUTE · MI 14.10.
+Küche · The Essence
+Do 15.10.Küche · The Essence
+Mo 19.10.Küche · The Essence
+Di 20.10.
+OK      [360] Nickname als Text, nicht als HTML                            
+OK      [360] Suche nach Nickname findet die Person                        
+OK      [360] Vorname und Nachname zusammen (Teilwörter)                   1
+OK      [360] Akzente egal                                                 
+OK      [360] Kein Treffer: Meldung                                        
+OK      [360] Viele Treffer: höchstens 12 Karten und Hinweis               12
+OK      [360] kein seitliches Scrollen                                     
+OK      [360] Sprachwechsel: Suchtext bleibt, Englisch                     
+OK      [360] Thai: Bereich übersetzt                                      
+OK      [360] Rapport öffnen bleibt erreichbar                             
+OK      [360] keine JavaScript-Fehler                                      []
+OK      #suche: Cursor im Suchfeld                                         
+OK      Altes Semesterpaket: Hinweis statt Suchfeld                        
+OK      Altes Semesterpaket: Rapporte weiter normal                        
+OK      Beschädigtes Verzeichnis: Seite läuft, Person gefunden             
+OK      keine JavaScript-Fehler                                            []
+
+45 von 45 bestanden

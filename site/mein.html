@@ -43,6 +43,25 @@ li.past{opacity:.55}
 li button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 12px;background:var(--hell);color:var(--ink);cursor:pointer}
 .err{color:var(--terra);font-weight:600}
 .note{font-size:13px;color:var(--muted);border-left:3px solid var(--salbei);padding:2px 0 2px 10px}
+/* Suche «Wo ist …?» (06.12.2026) */
+.find{padding:14px 16px}
+.find input{display:block;width:100%;margin-top:8px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.find input:focus{outline:none;border-color:var(--petrol)}
+.hits{display:grid;gap:10px;margin-top:10px}
+.hit{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hit .nk{font:700 20px/1.2 Georgia,serif;color:var(--terra)}
+.hit .nm{font-weight:600}
+.hit .kl{color:var(--muted);font-size:13px;font-weight:600;margin-left:6px}
+.hit .td{margin:8px -14px 0;padding:8px 14px;background:var(--hell)}
+.hit .td .lb{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol)}
+.hit .td .ar{font-size:17px;font-weight:700}
+.hit .td.free .ar{font-size:15px;font-weight:600;color:var(--muted)}
+.hit ol{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.hit ol li{display:block;padding:4px 0;border-top:1px solid var(--line)}
+.hit ol li:first-child{border-top:0}
+.hit .d{display:inline-block;min-width:6.4em;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;background:var(--hell);color:var(--ink);border:1px solid var(--line)}
+.pill.ex{background:var(--petrol);color:#fff;border-color:var(--petrol)}
 </style>
 </head>
 <body>
@@ -56,7 +75,9 @@ li button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 12
 "use strict";
 const KEY = "praxisrapport.semester", LKEY = "praxisrapport.lang";
 const TX = {
-  de:{iosHint:"Zuerst Teilen ⬆ → «Zum Home-Bildschirm» antippen, Safari schliessen und das neue Symbol öffnen. Erst dort das Semesterpaket laden: Das Symbol hat einen eigenen Speicher.", title:"Daily Grades", load:"Semesterpaket laden", loadHint:"Die Datei «Semesterpaket_….json» von Michael aus der Mail oder aus «Dateien» wählen. Das ist nur einmal pro Semester nötig.",
+  de:{ find:"Wo ist …?", findPh:"Name oder Nickname", findNone:"Niemand gefunden.", findMore:"Weitere Treffer: Suche verfeinern.", findOld:"Für die Suche bitte das neue Semesterpaket von Michael laden.",
+      today:"Heute", noToday:"Heute kein Einsatz", nextAs:"Nächster Einsatz", noMore:"Keine weiteren Einsätze eingetragen.", kueche:"Küche", service:"Service", exam:"Exam", wd:["So","Mo","Di","Mi","Do","Fr","Sa"],
+     iosHint:"Zuerst Teilen ⬆ → «Zum Home-Bildschirm» antippen, Safari schliessen und das neue Symbol öffnen. Erst dort das Semesterpaket laden: Das Symbol hat einen eigenen Speicher.", title:"Daily Grades", load:"Semesterpaket laden", loadHint:"Die Datei «Semesterpaket_….json» von Michael aus der Mail oder aus «Dateien» wählen. Das ist nur einmal pro Semester nötig.",
       now:"Jetzt", next:"Als Nächstes", open:"Rapport öffnen", laptop:"Laptop-Fassung öffnen", all:"Alle Einsätze im Semester",
       past:"vorbei", soon:"kommt", cur:"jetzt", persons:"Personen", person:"Person", from:"ab", until:"bis", other:"Anderes Semesterpaket laden",
       remove:"Semesterpaket von diesem Gerät entfernen", removeQ:"Semesterpaket von diesem Gerät entfernen? Die erfassten Rapporte bleiben erhalten.",
@@ -64,7 +85,9 @@ const TX = {
       homeHint:"Tipp: Diese Seite über Teilen → «Zum Home-Bildschirm» als Symbol ablegen.", none:"Im Moment kein Einsatz geplant.",
       full:"Speicher voll oder gesperrt (privater Modus?).", badTarget:"Dieses Paket zeigt auf keinen gültigen Rapport. Bitte fordere bei Michael ein neues Semesterpaket an.",
       broken:"Ein Teil des Semesterpakets ist unvollständig. Bitte fordere bei Michael ein neues Semesterpaket an."},
-  en:{iosHint:"First tap Share ⬆ → «Add to Home Screen», close Safari and open the new icon. Load the semester package only there: the icon has its own storage.", title:"Daily Grades", load:"Load semester package", loadHint:"Choose the file «Semesterpaket_….json» from Michael's e-mail or from «Files». You only need to do this once per semester.",
+  en:{ find:"Where is …?", findPh:"Name or nickname", findNone:"Nobody found.", findMore:"More matches: refine the search.", findOld:"To use the search, please load the new semester package from Michael.",
+      today:"Today", noToday:"No assignment today", nextAs:"Next assignment", noMore:"No further assignments.", kueche:"Kitchen", service:"Service", exam:"Exam", wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+     iosHint:"First tap Share ⬆ → «Add to Home Screen», close Safari and open the new icon. Load the semester package only there: the icon has its own storage.", title:"Daily Grades", load:"Load semester package", loadHint:"Choose the file «Semesterpaket_….json» from Michael's e-mail or from «Files». You only need to do this once per semester.",
       now:"Now", next:"Next", open:"Open report", laptop:"Open laptop version", all:"All assignments this semester",
       past:"done", soon:"upcoming", cur:"now", persons:"students", person:"student", from:"from", until:"to", other:"Load another semester package",
       remove:"Remove semester package from this device", removeQ:"Remove the semester package from this device? Recorded reports are kept.",
@@ -72,7 +95,9 @@ const TX = {
       homeHint:"Tip: add this page to your home screen via Share → «Add to Home Screen».", none:"No assignment planned at the moment.",
       full:"Storage full or blocked (private mode?).", badTarget:"This package does not point to a valid report. Please ask Michael for a new semester package.",
       broken:"Part of the semester package is incomplete. Please ask Michael for a new semester package."},
-  th:{iosHint:"แตะ แชร์ ⬆ → «เพิ่มไปยังหน้าจอโฮม» ก่อน แล้วปิด Safari และเปิดไอคอนใหม่ โหลดชุดข้อมูลภาคเรียนในไอคอนเท่านั้น เพราะไอคอนมีพื้นที่เก็บข้อมูลของตัวเอง", title:"Daily Grades", load:"โหลดชุดข้อมูลภาคเรียน", loadHint:"เลือกไฟล์ «Semesterpaket_….json» ที่ Michael ส่งให้ทางอีเมล หรือจาก «ไฟล์» ทำเพียงครั้งเดียวต่อภาคเรียน",
+  th:{ find:"อยู่ที่ไหน …?", findPh:"ชื่อหรือชื่อเล่น", findNone:"ไม่พบใคร", findMore:"มีผลลัพธ์เพิ่มเติม: ค้นหาให้ละเอียดขึ้น", findOld:"หากต้องการค้นหา กรุณาโหลดชุดข้อมูลภาคเรียนใหม่จาก Michael",
+      today:"วันนี้", noToday:"วันนี้ไม่มีการฝึก", nextAs:"การฝึกครั้งถัดไป", noMore:"ไม่มีการฝึกเพิ่มเติม", kueche:"ครัว", service:"บริการ", exam:"สอบ", wd:["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],
+     iosHint:"แตะ แชร์ ⬆ → «เพิ่มไปยังหน้าจอโฮม» ก่อน แล้วปิด Safari และเปิดไอคอนใหม่ โหลดชุดข้อมูลภาคเรียนในไอคอนเท่านั้น เพราะไอคอนมีพื้นที่เก็บข้อมูลของตัวเอง", title:"Daily Grades", load:"โหลดชุดข้อมูลภาคเรียน", loadHint:"เลือกไฟล์ «Semesterpaket_….json» ที่ Michael ส่งให้ทางอีเมล หรือจาก «ไฟล์» ทำเพียงครั้งเดียวต่อภาคเรียน",
       now:"ตอนนี้", next:"ถัดไป", open:"เปิดรายงาน", laptop:"เปิดเวอร์ชันแล็ปท็อป", all:"การฝึกทั้งหมดในภาคเรียน",
       past:"ผ่านไปแล้ว", soon:"กำลังจะมา", cur:"ตอนนี้", persons:"คน", person:"คน", from:"ตั้งแต่", until:"ถึง", other:"โหลดชุดข้อมูลภาคเรียนอื่น",
       remove:"ลบชุดข้อมูลภาคเรียนออกจากอุปกรณ์นี้", removeQ:"ลบชุดข้อมูลภาคเรียนออกจากอุปกรณ์นี้หรือไม่ รายงานที่บันทึกไว้จะยังอยู่",
@@ -112,6 +137,7 @@ const hashLang = (location.hash.match(/lang=(de|en|th)/) || [])[1];
 let L = hashLang || get(LKEY) || "de";
 if(!TX[L]) L = "de";
 const t = k => TX[L][k] || TX.de[k];
+let FIND = "";   /* Suchtext bleibt beim Neuzeichnen erhalten */
 /* Felder aus der Datei nie ungeprüft verwenden (Entscheid 31.10.2026): fehlende oder seltsame Angaben dürfen
    die Seite nicht abstürzen lassen, «Anderes Semesterpaket laden» und «entfernen» bleiben immer erreichbar. */
 const isoOk = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
@@ -157,6 +183,64 @@ function onFile(e){
 }
 $("file").addEventListener("change", onFile);
 $("lang").addEventListener("click", () => { const ks = Object.keys(TX); L = ks[(ks.indexOf(L) + 1) % ks.length]; put(LKEY, L); render(); });
+/* ---- Suche «Wo ist …?» (06.12.2026, ersetzt die App «Wo ist Li») ----
+   Das Cockpit legt ins Semesterpaket ein Verzeichnis aller Studierenden: {n, v, k (Nickname), c (Klasse), e:[[Datum, Bereich, Outlet, Schicht, Exam]]}.
+   Gesucht wird nur auf dem Gerät, nichts verlässt es. */
+const fold = v => txt(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
+let VZ = null;
+function vzList(){
+  if(VZ && VZ.src === SEM) return VZ.list;
+  const raw = (SEM && Array.isArray(SEM.verzeichnis)) ? SEM.verzeichnis : null;
+  const list = !raw ? null : raw.filter(x => x && typeof x === "object").map(x => {
+    const p = {n:txt(x.n), v:txt(x.v), k:txt(x.k), c:txt(x.c),
+      e:(Array.isArray(x.e) ? x.e : []).filter(a => Array.isArray(a) && isoOk(a[0])).map(a => ({d:a[0], b:txt(a[1]), o:txt(a[2]), s:txt(a[3]), x:!!a[4]}))};
+    p.f = [fold(p.v), fold(p.n), fold(p.k)]; p.all = p.f.join(" ");
+    return p; }).filter(p => p.n || p.v);
+  VZ = {src:SEM, list}; return list;
+}
+function vzSearch(q){
+  const toks = fold(q).split(" ").filter(Boolean); if(!toks.length) return [];
+  const score = p => (p.f.includes(fold(q)) ? 0 : (toks.every(tk => p.f.some(f => f.split(/[\s\-'’.]+/).some(w => w.startsWith(tk)))) ? 1 : 2));
+  return (vzList() || []).filter(p => toks.every(tk => p.all.includes(tk)))
+    .map(p => ({p, sc:score(p)})).sort((a, b) => a.sc - b.sc || a.p.n.localeCompare(b.p.n, "de") || a.p.v.localeCompare(b.p.v, "de")).map(x => x.p);
+}
+const area = a => (t(a.b) || a.b) + " · " + (a.o || "–");
+const dayTx = d => { const x = new Date(+d.slice(0,4), +d.slice(5,7) - 1, +d.slice(8,10)); return (t("wd")[x.getDay()] || "") + " " + dmy(d); };
+function areaLine(a){
+  return [area(a), a.s ? el("span",{class:"pill",text:a.s}) : null, a.x ? el("span",{class:"pill ex",text:t("exam")}) : null];
+}
+function hitCard(p){
+  const d = todayIso(), heute = p.e.filter(a => a.d === d), next = p.e.filter(a => a.d > d);
+  const kids = [];
+  if(p.k) kids.push(el("div",{class:"nk",text:p.k}));
+  kids.push(el("div",{},[el("span",{class:"nm",text:(p.v + " " + p.n).trim()}), p.c ? el("span",{class:"kl",text:p.c}) : null]));
+  if(heute.length){
+    kids.push(el("div",{class:"td"},[el("div",{class:"lb",text:t("today") + " · " + dayTx(d)})].concat(heute.map(a => el("div",{class:"ar"}, areaLine(a))))));
+  } else {
+    kids.push(el("div",{class:"td free"},[el("div",{class:"lb",text:t("today") + " · " + dayTx(d)}), el("div",{class:"ar",text:t("noToday")}),
+      next.length ? el("div",{class:"small"},[t("nextAs") + ": ", el("b",{text:dayTx(next[0].d)}), " · "].concat(areaLine(next[0]))) : null]));
+  }
+  const up = next.slice(heute.length ? 0 : 1, (heute.length ? 0 : 1) + 5);
+  if(up.length){ const ol = el("ol"); up.forEach(a => ol.appendChild(el("li",{},[el("span",{class:"d",text:dayTx(a.d)})].concat(areaLine(a))))); kids.push(ol); }
+  else if(!next.length) kids.push(el("p",{class:"meta small",text:t("noMore")}));
+  return el("div",{class:"hit"}, kids);
+}
+function renderHits(){
+  const host = $("hits"); if(!host) return; host.innerHTML = "";
+  if(!fold(FIND)) return;
+  const hits = vzSearch(FIND);
+  if(!hits.length){ host.appendChild(el("p",{class:"meta",text:t("findNone")})); return; }
+  hits.slice(0, 12).forEach(p => host.appendChild(hitCard(p)));
+  if(hits.length > 12) host.appendChild(el("p",{class:"meta small",text:t("findMore")}));
+}
+function findCard(){
+  const has = !!vzList();
+  const inp = has ? el("input",{type:"search",id:"find",placeholder:t("findPh"),autocomplete:"off",autocorrect:"off",autocapitalize:"off",spellcheck:"false",enterkeyhint:"search","aria-label":t("find")}) : null;
+  if(inp){ inp.value = FIND; inp.addEventListener("input", () => { FIND = inp.value; renderHits(); });
+    inp.addEventListener("keydown", e => { if(e.key === "Escape"){ FIND = ""; inp.value = ""; renderHits(); } }); }
+  return el("div",{class:"card find",id:"suche"},[el("div",{class:"eyebrow",text:t("find")}),
+    inp || el("p",{class:"meta small",text:t("findOld")}), has ? el("div",{class:"hits",id:"hits"}) : null]);
+}
 function render(msg){
   document.documentElement.lang = L;
   $("ttl").textContent = t("title");
@@ -175,6 +259,7 @@ function render(msg){
     m.appendChild(el("p",{class:"note",text:t("homeHint")}));
     return;
   }
+  try{ m.appendChild(findCard()); }catch(e){}
   try{
     const cs = current();
     cs.forEach(c => {
@@ -201,6 +286,8 @@ function render(msg){
   m.appendChild(el("button",{class:"lnk",text:t("other"),onclick:()=>$("file").click()}));
   m.appendChild(el("button",{class:"lnk",text:t("remove"),onclick:()=>{ if(confirm(t("removeQ"))){ SEM = null; semSave(null).then(() => render()); } }}));
   m.appendChild(el("p",{class:"note",text:t("privacy")}));
+  renderHits();
+  if(/(^#|&)suche\b/.test(location.hash) && $("find") && !render.done){ render.done = true; $("find").focus(); }
 }
 semLoad().then(o => { SEM = (o && o.format === "praxisrapport-semesterpaket") ? o : null;
   if(SEM && !hashLang && !get(LKEY) && SEM.dozent && TX[SEM.dozent.sprache]) L = SEM.dozent.sprache;

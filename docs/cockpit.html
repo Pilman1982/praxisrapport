@@ -100,7 +100,7 @@ img.ava{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#cc
 <section class="card">
   <h2><span class="n">5</span>Pakete und Startlinks</h2>
   <p class="muted small" style="margin-top:0">Ein Paket pro Outlet und Einsatz. Die Dozierenden laden es in der App mit «Sicherung laden» (iPhone/iPad) oder «Sicherung einlesen» (Laptop). Danach sind Namen, Nicknames, Fotos, Klasse, Gruppe und Turnusstart drin.</p>
-  <div class="row" style="margin-bottom:10px"><button class="pri" id="btnSem" disabled>Semesterpakete pro Person (ZIP)</button><span class="small muted">Empfohlen: Jede Person lädt ihr Semesterpaket einmal auf ihrer Startseite «mein.html». Die Startseite öffnet dann immer das richtige Paket.</span></div>
+  <div class="row" style="margin-bottom:10px"><button class="pri" id="btnSem" disabled>Semesterpakete pro Person (ZIP)</button><span class="small muted">Empfohlen: Jede Person lädt ihr Semesterpaket einmal auf ihrer Startseite «mein.html». Die Startseite öffnet dann immer das richtige Paket. Jedes Semesterpaket enthält zudem das Verzeichnis aller Studierenden für die Suche «Wo ist …?» (ohne Fotos und E-Mail).</span></div>
   <div id="semList" style="margin-bottom:14px"></div>
   <div class="row"><button class="pri" id="btnZip" disabled>Pakete der Auswahl als ZIP</button><span class="small muted">Auswahl über Bereich und Block in Schritt 4</span><span id="zipStat" class="small muted"></span></div>
   <div id="packs" style="margin-top:10px"></div>
@@ -379,8 +379,38 @@ const TITLE_TX = {
   th:{kueche:"ครัว", service:"บริการ", "10T":"9 วัน + สอบ", "4T":"4 วัน + สอบ", "5T":"5 วัน", ab:"ตั้งแต่"}};
 function packTitle(p, lg){ const X = TITLE_TX[lg] || TITLE_TX[(p.doz && p.doz.sprache)] || TITLE_TX.de;
   return [p.block || "", X[p.ber] + " " + p.outlet + (p.outlet2 ? " \u21c4 " + p.outlet2 : ""), X[p.v], X.ab + " " + fDate(p.von)].filter(Boolean).join(" \u00b7 "); }
+/* Verzeichnis «Wo ist …?» (06.12.2026): alle Studierenden mit ihren Einsatztagen, für die Suche auf mein.html.
+   Bewusst knapp: Name, Nickname, Klasse und pro Tag [Datum, Bereich, Outlet, Schicht, Exam]. Keine Fotos, keine E-Mail. */
+function verzeichnis(){
+  const wd = (PLAN && PLAN._wd) || ["mo","tu","we","th"];
+  return ((PLAN && PLAN.studierende) || []).filter(s => s && (s.nachname || s.vorname)).map(s => {
+    const tage = {};
+    const add = (d, ber, outlet, schicht, exam) => { if(!d) return; const k = d + "|" + ber;
+      if(!tage[k] || exam) tage[k] = [d, ber, String(outlet || ""), String(schicht || "").trim(), exam ? 1 : 0]; };
+    (Array.isArray(s.einsaetze) ? s.einsaetze : []).forEach(e => {
+      let ber = String(e.bereich || "").toLowerCase().replace("ü","ue"), outlet = e.outlet;
+      if(ber === "patisserie"){ ber = "kueche"; if(!outlet) outlet = "Patisserie"; }
+      if(!APP[ber]) return;
+      const V = VARS[String(e.variante || "").toUpperCase()] || null;
+      const von = pDate(e.von), bis = pDate(e.bis);
+      const exam = V && V.exam ? (pDate(e.exam) ? String(e.exam) : (bis ? iso(bis) : "")) : "";
+      if(Array.isArray(e.tage) && e.tage.some(t => pDate(t && t.datum))){
+        e.tage.filter(t => pDate(t && t.datum)).forEach(t => add(String(t.datum), ber, t.outlet || outlet, t.schicht, String(t.datum) === exam));
+        if(exam) add(exam, ber, outlet, "", true);
+        return;
+      }
+      if(!von || !bis || bis < von) return;
+      const ab = e.wechsel && e.wechsel.outlet ? String(e.wechsel.ab || "") : "";
+      workDays(von, bis, wd).forEach(d => { const k = iso(d);
+        add(k, ber, ab && k >= ab ? e.wechsel.outlet : outlet, "", k === exam); });
+    });
+    return {n:s.nachname || "", v:s.vorname || "", k:s.nickname || "", c:s.klasse || "",
+            e:Object.values(tage).sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]))};
+  }).sort((a, b) => a.n.localeCompare(b.n, "de") || a.v.localeCompare(b.v, "de"));
+}
 /* Semesterpaket: alle Pakete einer Person in einer Datei, für die persönliche Startseite */
 function semesterPackages(){
+  const vz = verzeichnis();
   const by = {};
   PACKS.forEach(p => { const k = p.doz ? p.doz.name : ("ohne Dozent " + p.outlet); (by[k] = by[k] || {doz:p.doz, list:[]}).list.push(p); });
   return Object.keys(by).sort().map(name => { const o = by[name];
@@ -392,7 +422,7 @@ function semesterPackages(){
           id:p.file.replace(/\.json$/, ""), titel:packTitle(p), block:p.block || "", bereich:p.ber, variante:p.v,
           von:iso(p.von), bis:iso(p.bis), personen:p.studs.length,
           mobil:APP[p.ber].dir + "/" + APP[p.ber].mobil[p.v] + ".html", laptop:APP[p.ber].dir + "/" + APP[p.ber].file[p.v] + ".html",
-          start:startLink(p).split("#")[1] || "", paket:packageJSON(p)}))}}; });
+          start:startLink(p).split("#")[1] || "", paket:packageJSON(p)})), verzeichnis:vz}}; });
 }
 function hash(s){ let h = 0; for(let i = 0; i < s.length; i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0; } return h; }
 function startLink(p){
