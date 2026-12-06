@@ -14,6 +14,7 @@ Es werden nie Daten von Studierenden hier abgelegt (siehe `.gitignore`).
 | `/` | Startseite mit allen Programmen |
 | `/cockpit.html` | Cockpit Kursleitung: Turnusplan prüfen, Fotos zuordnen, Pakete pro Outlet, Eingangskontrolle |
 | `/notenzentrale.html` | Notenzentrale Kursleitung: liest den Ordner mit allen JSON-Rapporten, zeigt Noten, Beobachtungen, Absenzen und Kontrolle, Excel für die Notensoftware |
+| `/mein.html` | Persönliche Startseite der Dozierenden: öffnet den aktuellen Rapport; oben die Suche «Wo ist …?» (Name oder Nickname → wo die Person heute und als Nächstes eingeteilt ist). `mein.html#suche` setzt den Cursor direkt ins Suchfeld |
 | `/startlink.html` | Persönliche Startlinks für Dozierende erzeugen (Sprache, Outlet, Name, Wochentagsplan) |
 | `/kueche/…` | Küchenrapport (Laptop und Mobil, 10T / 4T / 5T) |
 | `/service/…` | Servicerapport (Laptop und Mobil, 10T / 4T / 5T) |
@@ -79,6 +80,7 @@ python3 tests/test_abnahme_2026_10_31.py # Befunde der unabhängigen Abnahme 31.
 python3 tests/test_fuzz_notenmodell.py   # Zufallsprüfung: Tablet, Laptop und Notenzentrale rechnen gleich (alle 6 Varianten)
 python3 tests/test_audit_2026_11_10.py   # Audit 10.11.2026: Befunde und Störfestigkeit (beschädigte Dateien in allen Seiten)
 python3 tests/test_gemeinsamer_stand.py  # 20.11.2026: Tablet- und Laptop-Ansicht teilen pro Paket einen Stand (Zykluswechsel, zwei Tabs, alte Daten)
+python3 tests/test_suche.py              # 06.12.2026: Suche «Wo ist …?» (Verzeichnis im Semesterpaket, Suche auf mein.html)
 git commit -am "…" && git push      # GitHub Pages aktualisiert sich in 1 bis 2 Minuten
 ```
 
@@ -229,3 +231,12 @@ Behoben (`src/_sync.js`, wird von `tools/sync_handoff.py` mit `src/_handoff.js` 
 Stand 20.11.2026: 959 Prüfungen in 21 Testreihen bestanden (neu `tests/test_gemeinsamer_stand.py`, 51 Prüfungen; in `test_noten2.py` und
 `test_personas.py` erwarten die Fälle «anderes Paket laden» jetzt: keine Rückfrage, erneut öffnen bringt die Daten zurück).
 
+
+## Suche «Wo ist …?» (06.12.2026)
+
+Ersetzt die frühere Einzel-App «Wo ist Li». Das Cockpit legt in jedes Semesterpaket ein Verzeichnis aller Studierenden
+(`verzeichnis`: Nachname, Vorname, Nickname, Klasse und pro Einsatztag `[Datum, Bereich, Outlet, Schicht, Exam]`;
+keine Fotos, keine E-Mail). Quelle ist der Turnusplan: mit Tagesplan (`tage`) Ort und Schicht pro Tag, sonst `von`/`bis`
+an den Wochentagen des Plans, Wechsel im Service ab `wechsel.ab`. Die Startseite `mein.html` sucht nur auf dem Gerät
+(Teilwörter, Gross- und Kleinschreibung und Akzente egal). Ältere Semesterpakete ohne Verzeichnis zeigen einen Hinweis.
+Neue Nicknames erscheinen in der Suche, sobald die Semesterpakete neu erzeugt und verschickt sind.
