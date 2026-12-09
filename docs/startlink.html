@@ -13,14 +13,15 @@
 :root{--navy:#001436;--petrol:#005779;--salbei:#919388;--terra:#B6633F;--hell:#E3E3E1;--bg:#F4F4F2;--ink:#1a1f2b;--card:#fff;--line:#d9d9d5;--muted:#5b616b;--field:#fafaf8}
 @media (prefers-color-scheme: dark){:root{--bg:#0c111c;--ink:#e9eaee;--card:#151c2b;--line:#2a3346;--muted:#9aa3b2;--hell:#1d2638;--field:#10172a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "EHL Hurme Geometric Sans","Hurme Geometric Sans 1",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--navy);color:#fff;padding:18px 16px}
 header .in,main{max-width:900px;margin:0 auto}
-h1{font:600 24px/1.2 Georgia,serif;margin:0}
+h1{font:600 24px/1.2 "EHL Domaine Display","Domaine Display Semibold","Domaine Display",Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+h1 .logo{width:36px;height:36px;display:inline-block;flex:none}
 header p{margin:4px 0 0;opacity:.85;font-size:14px}
 main{padding:18px 16px 48px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-h2{font:600 17px/1.3 Georgia,serif;margin:0 0 12px}
+h2{font:600 17px/1.3 "EHL Domaine Display","Domaine Display Semibold","Domaine Display",Georgia,serif;margin:0 0 12px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
 label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 input,select{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
@@ -39,7 +40,7 @@ button,a.b{font:inherit;font-weight:600;border:0;border-radius:9px;padding:10px 
 </head>
 <body>
 <header><div class="in">
-  <h1>Startlinks erstellen</h1>
+  <h1><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#001436"/><g transform="translate(0 -3)"><g fill="#fff"><path transform="translate(17.88 61.51) scale(0.04237 -0.04237)" d="M50 66Q73 67 88.5 72.0Q104 77 112.5 95.0Q121 113 121 153V536Q121 563 122.5 588.0Q124 613 125 626Q109 625 85.0 624.5Q61 624 50 623V700L341 701Q440 701 512.5 671.5Q585 642 631.5 592.0Q678 542 701.0 480.5Q724 419 724 357Q724 296 702.5 233.0Q681 170 635.0 117.5Q589 65 515.0 32.5Q441 0 336 0H50ZM266 164Q266 137 265.0 112.0Q264 87 262 74Q272 75 289.5 74.5Q307 74 326.0 73.5Q345 73 357 73Q412 73 451.5 95.0Q491 117 516.5 154.5Q542 192 554.0 239.0Q566 286 566 336Q566 438 538.0 503.0Q510 568 459.5 600.0Q409 632 339 634Q315 635 298.5 629.5Q282 624 274.0 606.0Q266 588 266 549Z"/><path transform="translate(48.77 61.51) scale(0.04237 -0.04237)" d="M376 -16Q268 -16 192.0 31.5Q116 79 76.0 160.0Q36 241 36 340Q36 408 57.5 475.0Q79 542 122.0 596.5Q165 651 230.5 683.5Q296 716 383 716Q410 716 444.0 710.5Q478 705 512.5 694.0Q547 683 574 667L570 709H647V476H582Q573 532 547.0 569.0Q521 606 482.0 625.0Q443 644 396 644Q344 644 305.5 620.0Q267 596 242.0 556.0Q217 516 204.5 465.0Q192 414 192 360Q192 274 216.0 207.0Q240 140 286.5 101.5Q333 63 401 63Q420 63 446.0 66.0Q472 69 498.0 75.0Q524 81 542 90V183Q542 210 543.5 235.0Q545 260 546 273Q530 272 506.0 271.5Q482 271 471 270V347H737V281Q720 280 707.5 277.0Q695 274 686.5 265.5Q678 257 674.0 240.0Q670 223 670 194V34H646Q617 34 588.0 26.0Q559 18 526 8Q495 -1 458.0 -8.5Q421 -16 376 -16Z"/></g><rect x="20.00" y="69.51" width="25.20" height="5" rx="2.5" fill="#5EC7F0"/></g></svg></span>Startlinks erstellen</h1>
   <p>Ein persönlicher Link pro Dozentin oder Dozent: öffnet die App direkt in der richtigen Sprache, mit Outlet und Name.</p>
 </div></header>
 <main>
