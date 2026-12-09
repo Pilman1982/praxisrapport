@@ -8,6 +8,7 @@ und niemand ausserhalb kann den Code austauschen. Die Dateien sind unveraendert 
   pdf.worker.min.js    PDF.js 3.11.174 (Mozilla)          Apache-2.0        npm pdfjs-dist@3.11.174, build/
   jszip.min.js         JSZip 3.10.1 (Stuart Knightley)    MIT               npm jszip@3.10.1, dist/
   qrcode.min.js        QRCode.js 1.0.0 (davidshimjs)      MIT               npm qrcodejs@1.0.0
+  fonts/               Jost, Newsreader, IBM Plex Sans Thai (Latin, Latin-ext, Thai)  OFL-1.1  npm @fontsource/*@5.3.1 (seit 09.12.2026, ersetzt Google Fonts)
 
 Verwendung: Excel-Export (Laptop-Fassungen, Notenzentrale), Fotoliste lesen und ZIP schreiben (Cockpit),
 QR-Code (Startlink-Generator). Die Apps schreiben mit SheetJS nur Excel-Dateien, sie lesen keine.
