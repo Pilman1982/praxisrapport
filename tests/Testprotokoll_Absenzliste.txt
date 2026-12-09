@@ -5,6 +5,7 @@ OK      Kuechenrapport_Mobil: Klasse aus der Person, sonst aus dem Paket; N° oh
 OK      Kuechenrapport_Mobil: Dozent/in des Tages (Vertretung), sonst aus dem Paket            ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
 OK      Kuechenrapport_Mobil: Quelle = Paket + Dozent, nur einfache Zeichen                    Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
 OK      Kuechenrapport_Mobil: Schlüssel eindeutig                                              ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport_Mobil: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
 OK      Kuechenrapport_Mobil: ohne Semester im Paket: aus dem Datum                            FS27
 OK      Kuechenrapport_Mobil: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Kuechenrapport_The-Essence_10T_2027-02-15_Zoe-O-Neill
 OK      Kuechenrapport_Mobil: kaputte Einträge werden übersprungen                             6
@@ -16,6 +17,7 @@ OK      Kuechenrapport: Klasse aus der Person, sonst aus dem Paket; N° ohne Lee
 OK      Kuechenrapport: Dozent/in des Tages (Vertretung), sonst aus dem Paket                  ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
 OK      Kuechenrapport: Quelle = Paket + Dozent, nur einfache Zeichen                          Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
 OK      Kuechenrapport: Schlüssel eindeutig                                                    ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
 OK      Kuechenrapport: ohne Semester im Paket: aus dem Datum                                  FS27
 OK      Kuechenrapport: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen    Kuechenrapport_The-Essence_10T_2027-02-15_Zoe-O-Neill
 OK      Kuechenrapport: kaputte Einträge werden übersprungen                                   6
@@ -27,6 +29,7 @@ OK      Kuechenrapport_4Tage_Exam: Klasse aus der Person, sonst aus dem Paket; N
 OK      Kuechenrapport_4Tage_Exam: Dozent/in des Tages (Vertretung), sonst aus dem Paket       ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
 OK      Kuechenrapport_4Tage_Exam: Quelle = Paket + Dozent, nur einfache Zeichen               Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
 OK      Kuechenrapport_4Tage_Exam: Schlüssel eindeutig                                         ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport_4Tage_Exam: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
 OK      Kuechenrapport_4Tage_Exam: ohne Semester im Paket: aus dem Datum                       FS27
 OK      Kuechenrapport_4Tage_Exam: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Kuechenrapport_The-Essence_4T_2027-02-15_Zoe-O-Neill
 OK      Kuechenrapport_4Tage_Exam: kaputte Einträge werden übersprungen                        6
@@ -39,6 +42,7 @@ OK      Servicerapport_Mobil: Dozent/in des Tages (Vertretung), sonst aus dem Pa
 OK      Servicerapport_Mobil: Quelle = Paket + Dozent, nur einfache Zeichen                    Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test
 OK      Servicerapport_Mobil: Schlüssel eindeutig                                              ['Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-16_1021', 'Pak
 OK      Servicerapport_Mobil: Outlet: Restaurant des Tages (Wechsel)                           ['Umami', 'Umami', 'Umami', 'Umami', 'Da Fortunat']
+OK      Servicerapport_Mobil: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
 OK      Servicerapport_Mobil: ohne Semester im Paket: aus dem Datum                            FS27
 OK      Servicerapport_Mobil: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Servicerapport_Umami_10T_2027-02-15_Zoe-O-Neill
 OK      Servicerapport_Mobil: kaputte Einträge werden übersprungen                             6
@@ -51,6 +55,7 @@ OK      Servicerapport: Dozent/in des Tages (Vertretung), sonst aus dem Paket   
 OK      Servicerapport: Quelle = Paket + Dozent, nur einfache Zeichen                          Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test
 OK      Servicerapport: Schlüssel eindeutig                                                    ['Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-16_1021', 'Pak
 OK      Servicerapport: Outlet: Restaurant des Tages (Wechsel)                                 ['Umami', 'Umami', 'Umami', 'Umami', 'Da Fortunat']
+OK      Servicerapport: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
 OK      Servicerapport: ohne Semester im Paket: aus dem Datum                                  FS27
 OK      Servicerapport: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen    Servicerapport_Umami_10T_2027-02-15_Zoe-O-Neill
 OK      Servicerapport: kaputte Einträge werden übersprungen                                   6
@@ -60,4 +65,4 @@ OK      Notenzentrale: Küche Absenz 5, Service Absenz 4, Verspätung 1         
 OK      Notenzentrale: Ansicht Absenzen zeigt Lektionen                                        
 OK      Notenzentrale: keine Seitenfehler                                                      []
 
-61 von 61 bestanden
+66 von 66 bestanden

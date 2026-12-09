@@ -3,7 +3,7 @@
 Jede Datei der Apps (Tablet und Laptop, Küche und Service) trägt den Block «absenzliste»:
 Datum, Name, Fach, Art, Anzahl in Lektionen (Absenz Küche 5, Service 4, Verspätung 1, Team Market verspätet 1),
 dazu Excel-Datumszahl, Klasse, N°, Outlet (Service: Restaurant des Tages), Dozent/in, Quelle und eindeutiger Schlüssel.
-Anwesend und Team Market zählen nicht. Die Notenzentrale exportiert die Absenzen in derselben Reihenfolge und Gewichtung."""
+Anwesend und Team Market zählen nicht. Unentschuldigt ergibt zusätzlich die Tagesnote 1.00, entschuldigt keine Note. Die Notenzentrale exportiert die Absenzen in derselben Reihenfolge und Gewichtung."""
 import pathlib, json, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).parent.parent; D = R/"docs"
@@ -56,6 +56,12 @@ with sync_playwright() as p:
         ok(A + "Schlüssel eindeutig", len({e["schluessel"] for e in E}) == len(E), [e["schluessel"] for e in E])
         if area == "Service":
             ok(A + "Outlet: Restaurant des Tages (Wechsel)", E[-1]["outlet"] == "Da Fortunat" and E[0]["outlet"] == "Umami", [e["outlet"] for e in E])
+        # Regel Michael 09.12.2026: unentschuldigt = Lektionen + Tagesnote 1.00 (zählt im Durchschnitt);
+        # entschuldigt = Lektionen, aber keine Tagesnote (zählt nicht im Durchschnitt)
+        g = pg.evaluate("""()=>{ const D = typeof n2Day === 'function' ? n2Day : dayTotal;
+          const P = typeof n2Praxis === 'function' ? (sid => n2Praxis(sid).n) : (sid => summary(sid, 'all').counted);
+          return {unx: D('d01','a1'), exc: D('d02','a1'), n: P('a1')}; }""")
+        ok(A + "unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht", g["unx"] == 1 and g["exc"] is None and g["n"] == 1, g)
         # Ohne Semester im Paket: aus dem Datum (Februar = FS)
         sem = pg.evaluate("()=>{ delete S.settings.semester; return snapshot().absenzliste.semester; }")
         ok(A + "ohne Semester im Paket: aus dem Datum", sem == "FS27", sem)
