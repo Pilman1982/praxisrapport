@@ -1,0 +1,68 @@
+OK      Kuechenrapport_Mobil: Block absenzliste vorhanden, Format und Semester                 {'format': 'dg-absenzliste', 'semester': 'FS27', 'fach': 'Küche'}
+OK      Kuechenrapport_Mobil: Zeilen: Datum, Name, Fach, Art, Anzahl (Absenz 5, Verspätung 1); anwesend und Team Market fehlen [('2027-02-15', 'Da Silva Rui', 'Küche', 'Absenz unentschuldigt', 5), ('2027-02-15', 'Muster Emma', 'Küche', 'Verspätung', 1), ('2027-02-16', 'Da Silva Rui', 'Küche', 'Absenz entschuldigt', 5), ('2027
+OK      Kuechenrapport_Mobil: Excel-Datumszahl (15.02.2027 = 46433)                            46433
+OK      Kuechenrapport_Mobil: Klasse aus der Person, sonst aus dem Paket; N° ohne Leerzeichen  [('HFE1', '1021'), ('HFD', '1022')]
+OK      Kuechenrapport_Mobil: Dozent/in des Tages (Vertretung), sonst aus dem Paket            ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
+OK      Kuechenrapport_Mobil: Quelle = Paket + Dozent, nur einfache Zeichen                    Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
+OK      Kuechenrapport_Mobil: Schlüssel eindeutig                                              ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport_Mobil: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
+OK      Kuechenrapport_Mobil: ohne Semester im Paket: aus dem Datum                            FS27
+OK      Kuechenrapport_Mobil: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Kuechenrapport_The-Essence_10T_2027-02-15_Zoe-O-Neill
+OK      Kuechenrapport_Mobil: kaputte Einträge werden übersprungen                             6
+OK      Kuechenrapport_Mobil: keine Seitenfehler                                               []
+OK      Kuechenrapport: Block absenzliste vorhanden, Format und Semester                       {'format': 'dg-absenzliste', 'semester': 'FS27', 'fach': 'Küche'}
+OK      Kuechenrapport: Zeilen: Datum, Name, Fach, Art, Anzahl (Absenz 5, Verspätung 1); anwesend und Team Market fehlen [('2027-02-15', 'Da Silva Rui', 'Küche', 'Absenz unentschuldigt', 5), ('2027-02-15', 'Muster Emma', 'Küche', 'Verspätung', 1), ('2027-02-16', 'Da Silva Rui', 'Küche', 'Absenz entschuldigt', 5), ('2027
+OK      Kuechenrapport: Excel-Datumszahl (15.02.2027 = 46433)                                  46433
+OK      Kuechenrapport: Klasse aus der Person, sonst aus dem Paket; N° ohne Leerzeichen        [('HFE1', '1021'), ('HFD', '1022')]
+OK      Kuechenrapport: Dozent/in des Tages (Vertretung), sonst aus dem Paket                  ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
+OK      Kuechenrapport: Quelle = Paket + Dozent, nur einfache Zeichen                          Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
+OK      Kuechenrapport: Schlüssel eindeutig                                                    ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
+OK      Kuechenrapport: ohne Semester im Paket: aus dem Datum                                  FS27
+OK      Kuechenrapport: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen    Kuechenrapport_The-Essence_10T_2027-02-15_Zoe-O-Neill
+OK      Kuechenrapport: kaputte Einträge werden übersprungen                                   6
+OK      Kuechenrapport: keine Seitenfehler                                                     []
+OK      Kuechenrapport_4Tage_Exam: Block absenzliste vorhanden, Format und Semester            {'format': 'dg-absenzliste', 'semester': 'FS27', 'fach': 'Küche'}
+OK      Kuechenrapport_4Tage_Exam: Zeilen: Datum, Name, Fach, Art, Anzahl (Absenz 5, Verspätung 1); anwesend und Team Market fehlen [('2027-02-15', 'Da Silva Rui', 'Küche', 'Absenz unentschuldigt', 5), ('2027-02-15', 'Muster Emma', 'Küche', 'Verspätung', 1), ('2027-02-16', 'Da Silva Rui', 'Küche', 'Absenz entschuldigt', 5), ('2027
+OK      Kuechenrapport_4Tage_Exam: Excel-Datumszahl (15.02.2027 = 46433)                       46433
+OK      Kuechenrapport_4Tage_Exam: Klasse aus der Person, sonst aus dem Paket; N° ohne Leerzeichen [('HFE1', '1021'), ('HFD', '1022')]
+OK      Kuechenrapport_4Tage_Exam: Dozent/in des Tages (Vertretung), sonst aus dem Paket       ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
+OK      Kuechenrapport_4Tage_Exam: Quelle = Paket + Dozent, nur einfache Zeichen               Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test
+OK      Kuechenrapport_4Tage_Exam: Schlüssel eindeutig                                         ['Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Kueche_Test_10T_Lehrer-Test_2027-02-16_1021', 'Paket_
+OK      Kuechenrapport_4Tage_Exam: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
+OK      Kuechenrapport_4Tage_Exam: ohne Semester im Paket: aus dem Datum                       FS27
+OK      Kuechenrapport_4Tage_Exam: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Kuechenrapport_The-Essence_4T_2027-02-15_Zoe-O-Neill
+OK      Kuechenrapport_4Tage_Exam: kaputte Einträge werden übersprungen                        6
+OK      Kuechenrapport_4Tage_Exam: keine Seitenfehler                                          []
+OK      Servicerapport_Mobil: Block absenzliste vorhanden, Format und Semester                 {'format': 'dg-absenzliste', 'semester': 'FS27', 'fach': 'Service'}
+OK      Servicerapport_Mobil: Zeilen: Datum, Name, Fach, Art, Anzahl (Absenz 4, Verspätung 1); anwesend und Team Market fehlen [('2027-02-15', 'Da Silva Rui', 'Service', 'Absenz unentschuldigt', 4), ('2027-02-15', 'Muster Emma', 'Service', 'Verspätung', 1), ('2027-02-16', 'Da Silva Rui', 'Service', 'Absenz entschuldigt', 4), 
+OK      Servicerapport_Mobil: Excel-Datumszahl (15.02.2027 = 46433)                            46433
+OK      Servicerapport_Mobil: Klasse aus der Person, sonst aus dem Paket; N° ohne Leerzeichen  [('HFE1', '1021'), ('HFD', '1022')]
+OK      Servicerapport_Mobil: Dozent/in des Tages (Vertretung), sonst aus dem Paket            ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
+OK      Servicerapport_Mobil: Quelle = Paket + Dozent, nur einfache Zeichen                    Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test
+OK      Servicerapport_Mobil: Schlüssel eindeutig                                              ['Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-16_1021', 'Pak
+OK      Servicerapport_Mobil: Outlet: Restaurant des Tages (Wechsel)                           ['Umami', 'Umami', 'Umami', 'Umami', 'Da Fortunat']
+OK      Servicerapport_Mobil: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
+OK      Servicerapport_Mobil: ohne Semester im Paket: aus dem Datum                            FS27
+OK      Servicerapport_Mobil: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen Servicerapport_Umami_10T_2027-02-15_Zoe-O-Neill
+OK      Servicerapport_Mobil: kaputte Einträge werden übersprungen                             6
+OK      Servicerapport_Mobil: keine Seitenfehler                                               []
+OK      Servicerapport: Block absenzliste vorhanden, Format und Semester                       {'format': 'dg-absenzliste', 'semester': 'FS27', 'fach': 'Service'}
+OK      Servicerapport: Zeilen: Datum, Name, Fach, Art, Anzahl (Absenz 4, Verspätung 1); anwesend und Team Market fehlen [('2027-02-15', 'Da Silva Rui', 'Service', 'Absenz unentschuldigt', 4), ('2027-02-15', 'Muster Emma', 'Service', 'Verspätung', 1), ('2027-02-16', 'Da Silva Rui', 'Service', 'Absenz entschuldigt', 4), 
+OK      Servicerapport: Excel-Datumszahl (15.02.2027 = 46433)                                  46433
+OK      Servicerapport: Klasse aus der Person, sonst aus dem Paket; N° ohne Leerzeichen        [('HFE1', '1021'), ('HFD', '1022')]
+OK      Servicerapport: Dozent/in des Tages (Vertretung), sonst aus dem Paket                  ['Lehrer Test', 'Lehrer Test', 'Vertretung Test', 'Vertretung Test', 'Lehrer Test']
+OK      Servicerapport: Quelle = Paket + Dozent, nur einfache Zeichen                          Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test
+OK      Servicerapport: Schlüssel eindeutig                                                    ['Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1021', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-15_1022', 'Paket_Zyklus-1-1_Service_Test_10T_Lehrer-Test_2027-02-16_1021', 'Pak
+OK      Servicerapport: Outlet: Restaurant des Tages (Wechsel)                                 ['Umami', 'Umami', 'Umami', 'Umami', 'Da Fortunat']
+OK      Servicerapport: unentschuldigt: Tagesnote 1.00, zählt; entschuldigt: keine Note, zählt nicht {'unx': 1, 'exc': None, 'n': 1}
+OK      Servicerapport: ohne Semester im Paket: aus dem Datum                                  FS27
+OK      Servicerapport: ohne Paket-ID und mit Apostroph im Namen: Quelle ohne Sonderzeichen    Servicerapport_Umami_10T_2027-02-15_Zoe-O-Neill
+OK      Servicerapport: kaputte Einträge werden übersprungen                                   6
+OK      Servicerapport: keine Seitenfehler                                                     []
+OK      Notenzentrale: Spalten beginnen mit Datum, Name, Fach, Art, Anzahl                     ['Datum', 'Name', 'Fach', 'Art', 'Anzahl', 'Exam', 'Nachname', 'Vorname', 'N°', 'Klasse', 'Gruppe', 'Outlet', 'Dozent/in', 'Notiz']
+OK      Notenzentrale: Küche Absenz 5, Service Absenz 4, Verspätung 1                          [('Küche', 'Team Market, verspätet', 1), ('Küche', 'entschuldigt', 5), ('Küche', 'unentschuldigt', 5), ('Küche', 'verspätet', 1), ('Küche', 'verspätet', 1), ('Service', 'Team Market, verspätet', 1), (
+OK      Notenzentrale: Ansicht Absenzen zeigt Lektionen                                        
+OK      Notenzentrale: keine Seitenfehler                                                      []
+
+66 von 66 bestanden

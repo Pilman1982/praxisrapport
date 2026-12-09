@@ -452,7 +452,7 @@ function openSlot(id){
 /* ---------- Datensatz für die Laptop-Datei ---------- */
 function snapshot(){
   const sl = slots();
-  return {
+  const o = {
     app:"Kuechenrapport", source:"mobil", variant:MVARIANT,
     savedAt:new Date().toISOString(),
     meta:{
@@ -465,6 +465,8 @@ function snapshot(){
     },
     settings:S.settings, students:S.students, days:S.days, dayMeta:S.dayMeta
   };
+  o.absenzliste = dgAbsenzliste(o, sl);   // 09.12.2026: Excel-Ablage in Teams
+  return o;
 }
 function jsonBlob(){
   return new Blob([JSON.stringify(snapshot(), null, 1)], {type:"application/json"});
