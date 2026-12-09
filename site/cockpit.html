@@ -15,17 +15,18 @@
   --bg:#F4F4F2;--ink:#1a1f2b;--card:#fff;--line:#d9d9d5;--muted:#5b616b;--field:#fafaf8;--ok:#2f7d4f;--warn:#a86a12;--err:#b3261e}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0c111c;--ink:#e9eaee;--card:#151c2b;--line:#2a3346;--muted:#9aa3b2;--hell:#1d2638;--field:#10172a;--ok:#5cc28a;--warn:#e0a948;--err:#ff8a80}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "EHL Hurme Geometric Sans","Hurme Geometric Sans 1",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--navy);color:#fff;padding:16px}
 header .in,main{max-width:1180px;margin:0 auto}
-h1{font:600 24px/1.2 Georgia,serif;margin:0}
+h1{font:600 24px/1.2 "EHL Domaine Display","Domaine Display Semibold","Domaine Display",Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+h1 .logo{width:36px;height:36px;display:inline-block;flex:none}
 header p{margin:4px 0 0;opacity:.85;font-size:13.5px}
 main{padding:16px 16px 60px;display:grid;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-h2{font:600 17px/1.3 Georgia,serif;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2{font:600 17px/1.3 "EHL Domaine Display","Domaine Display Semibold","Domaine Display",Georgia,serif;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
 h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:600 13px/1 system-ui}
 @media (prefers-color-scheme: dark){h2 .n{background:var(--petrol)}}
-h3{font:600 15px/1.3 Georgia,serif;margin:0}
+h3{font:600 15px/1.3 "EHL Domaine Display","Domaine Display Semibold","Domaine Display",Georgia,serif;margin:0}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,.btn{font:inherit;font-weight:600;border:0;border-radius:9px;padding:9px 13px;cursor:pointer;background:var(--hell);color:var(--ink);text-decoration:none;display:inline-block}
@@ -61,7 +62,7 @@ img.ava{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#cc
 </head>
 <body>
 <header><div class="in">
-  <h1>Daily Grades · Cockpit Kursleitung</h1>
+  <h1><span class="logo">__DG_LOGO__</span>Daily Grades · Cockpit Kursleitung</h1>
   <p>Turnusplan prüfen, Fotos zuordnen, Pakete für die Outlets erzeugen, Rapporte kontrollieren. Alles läuft in diesem Browser. Es wird nichts hochgeladen oder gespeichert.</p>
 </div></header>
 <main>

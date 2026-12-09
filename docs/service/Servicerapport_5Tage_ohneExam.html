@@ -20,8 +20,8 @@ a.swbtn{text-decoration:none;display:inline-flex;align-items:center}
 <style>
 /* ===== EHL Hotelfachschule Passugg — Markenfarben aus der offiziellen Vorlage =====
    Navy #001436 (Primär) · Navy hell #1B365F · Petrol #005779 · Salbei #919388
-   Terracotta #B6633F · Hellgrau #E3E3E1 · Cyan #5EC7F0
-   Schriften laut Vorlage: Domaine Display Semibold (Titel), Hurme Geometric Sans 1 (Text).
+   Kupfer #B6633F · Hellgrau #E3E3E1 · Cyan #5EC7F0
+   Schriften laut Vorlage 2026: EHL Domaine Display (Titel), EHL Hurme Geometric Sans (Text).
    Beide sind lizenzpflichtig; sie stehen zuerst im Stack und werden benutzt, wenn sie
    auf dem Gerät installiert sind. Sonst Newsreader bzw. Jost als nächste Verwandte. */
 :root{
@@ -37,8 +37,8 @@ a.swbtn{text-decoration:none;display:inline-flex;align-items:center}
   --logoFilter:none;
   --shadow:0 1px 2px rgba(0,20,54,.07), 0 8px 20px -12px rgba(0,20,54,.32);
   --r:8px;
-  --f-disp:"Domaine Display Semibold","Domaine Display",Newsreader,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei",Georgia,serif;
-  --f-body:"Hurme Geometric Sans 1",Jost,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --f-disp:"EHL Domaine Display","Domaine Display Semibold","Domaine Display",Newsreader,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei",Georgia,serif;
+  --f-body:"EHL Hurme Geometric Sans","Hurme Geometric Sans 1",Jost,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -249,11 +249,11 @@ details.exp>div{padding:0 14px 14px;border-top:1px solid var(--line);padding-top
 @media print{
   body{background:#fff!important;color:#001436!important}
   body.printing > *:not(#printArea){display:none!important}
-  #printArea{display:block!important;font-family:"Hurme Geometric Sans 1",Jost,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei",sans-serif;color:#001436;font-size:10pt;line-height:1.5}
+  #printArea{display:block!important;font-family:"EHL Hurme Geometric Sans","Hurme Geometric Sans 1",Jost,"IBM Plex Sans Thai","Noto Sans SC","Microsoft YaHei",sans-serif;color:#001436;font-size:10pt;line-height:1.5}
   #printArea .pdoc{page-break-after:always;break-after:page}
   #printArea .pdoc:last-child{page-break-after:auto;break-after:auto}
   #printArea .plogo{height:11mm;width:auto;display:block;margin-bottom:7mm}
-  #printArea h2{font-family:"Domaine Display Semibold",Newsreader,Georgia,serif;font-size:17pt;font-weight:600;margin:0 0 1mm;color:#001436}
+  #printArea h2{font-family:"EHL Domaine Display","Domaine Display Semibold",Newsreader,Georgia,serif;font-size:17pt;font-weight:600;margin:0 0 1mm;color:#001436}
   #printArea .phead{border-bottom:1.5pt solid #001436;padding-bottom:2.5mm;margin-bottom:4mm}
   #printArea .pmeta{font-size:8.5pt;color:#5A6270;letter-spacing:.02em}
   #printArea .pgrades{display:flex;gap:6mm;margin:0 0 4mm}
@@ -261,7 +261,7 @@ details.exp>div{padding:0 14px 14px;border-top:1px solid var(--line);padding-top
   #printArea .pgbox .lb{font-size:7.5pt;text-transform:uppercase;letter-spacing:.09em;color:#5A6270}
   #printArea .pgbox .vl{font-size:16pt;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
   #printArea .pgbox .bd{font-size:8.5pt;color:#5A6270}
-  #printArea h3{font-family:"Domaine Display Semibold",Newsreader,Georgia,serif;font-size:10.5pt;font-weight:600;margin:4.5mm 0 1.5mm;color:#001436;
+  #printArea h3{font-family:"EHL Domaine Display","Domaine Display Semibold",Newsreader,Georgia,serif;font-size:10.5pt;font-weight:600;margin:4.5mm 0 1.5mm;color:#001436;
     border-bottom:0.5pt solid #DCDCD6;padding-bottom:1mm}
   #printArea .li{margin:0 0 1.2mm 0;padding-left:4.5mm;text-indent:-4.5mm}
   #printArea .pclose{margin:5mm 0 0;padding:2.5mm 3.5mm;background:#F2F2F0;border-left:2pt solid #001436}
