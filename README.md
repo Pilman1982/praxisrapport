@@ -48,6 +48,19 @@ Alles nach `#` bleibt im Browser und wird nie an einen Server übertragen.
 Beispiel mit erfundenen Daten: `testdaten/turnusplan_BEISPIEL.json`, Foto-PDF: `testdaten/Fotoliste_BEISPIEL.pdf`.
 Das Cockpit erzeugt daraus Pakete im Sicherungsformat der Apps (Laden mit «Sicherung laden» / «Sicherung einlesen»).
 
+## Absenzliste (Block in jeder JSON-Datei, seit 09.12.2026)
+
+Jede gesendete oder gesicherte Datei der Apps enthält `absenzliste`. Der Power-Automate-Flow der Kursleitung schreibt die Zeilen in eine Excel-Tabelle im Schul-Microsoft-365 und ersetzt dabei alle Zeilen derselben `quelle` (Paket + bewertende Person).
+
+```json
+{"absenzliste":{"format":"dg-absenzliste","version":1,"semester":"FS27","quelle":"Paket_…_Lehrer-Test","fach":"Küche",
+  "lektionen":{"absenz":5,"verspaetung":1},
+  "eintraege":[{"schluessel":"…","datum":"2027-02-15","datumExcel":46433,"name":"Muster Emma","fach":"Küche",
+    "art":"Absenz unentschuldigt","anzahl":5,"klasse":"HFD","nr":"1022","outlet":"The Essence","dozent":"…","exam":false,"quelle":"…"}]}}
+```
+
+Anzahl in Lektionen: Absenz Küche 5, Absenz Service 4, Verspätung (auch Team Market verspätet) 1. Code: `src/_absenzliste.js`.
+
 ## Aufbau
 
 ```
@@ -78,6 +91,7 @@ python3 tests/test_fixes_service.py      # Fehlerkorrekturen 31.10.2026 Service 
 python3 tests/test_fixes_mobil.py        # Fehlerkorrekturen 31.10.2026 Mobil und Startseite
 python3 tests/test_abnahme_2026_10_31.py # Befunde der unabhängigen Abnahme 31.10.2026
 python3 tests/test_fuzz_notenmodell.py   # Zufallsprüfung: Tablet, Laptop und Notenzentrale rechnen gleich (alle 6 Varianten)
+python3 tests/test_absenzliste.py        # Absenzliste für die Excel-Ablage in Teams (Küche 5, Service 4, Verspätung 1)
 python3 tests/test_audit_2026_11_10.py   # Audit 10.11.2026: Befunde und Störfestigkeit (beschädigte Dateien in allen Seiten)
 python3 tests/test_gemeinsamer_stand.py  # 20.11.2026: Tablet- und Laptop-Ansicht teilen pro Paket einen Stand (Zykluswechsel, zwei Tabs, alte Daten)
 python3 tests/test_suche.py              # 06.12.2026: Suche «Wo ist …?» (Verzeichnis im Semesterpaket, Suche auf mein.html)

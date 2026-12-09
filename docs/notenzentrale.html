@@ -1041,10 +1041,11 @@ function renderAbsences(v){
   const rows = absRows();
   if(!rows.length){ v.appendChild(el("div", {class:"empty", text:"Keine Absenzen und Verspätungen für diese Auswahl."})); return; }
   const cnt = k => rows.filter(x => x.d.att === k).length;
-  v.appendChild(el("div", {class:"kv"}, [["entschuldigt", cnt("excused")], ["unentschuldigt", cnt("unexcused")], ["verspätet", cnt("late") + cnt("tml") + cnt("present")]]
+  const lekt = rows.reduce((a, x) => a + absAnzahl(x.e.area, x.d.att), 0);
+  v.appendChild(el("div", {class:"kv"}, [["entschuldigt", cnt("excused")], ["unentschuldigt", cnt("unexcused")], ["verspätet", cnt("late") + cnt("tml") + cnt("present")], ["Lektionen", lekt]]
     .map(([a, b]) => el("div", {}, [el("b", {text:a}), el("span", {text:String(b)})]))));
   const tb = el("table");
-  tb.appendChild(el("thead", {}, el("tr", {}, ["Datum", "Person", "Klasse", "Ort", "Dozent/in", "Art", "Notiz"].map(h => el("th", {text:h})))));
+  tb.appendChild(el("thead", {}, el("tr", {}, ["Datum", "Person", "Klasse", "Ort", "Dozent/in", "Art", "Lektionen", "Notiz"].map(h => el("th", {text:h})))));
   const body = el("tbody");
   rows.forEach(({e, d}) => {
     const nt = d.rec.note && d.rec.note.txt ? d.rec.note.txt : "";
@@ -1052,6 +1053,7 @@ function renderAbsences(v){
       el("td", {class:"nw", text:[e.person.klasse, e.person.gruppe].filter(Boolean).join(" · ")}),
       el("td", {class:"nw", text: AREA[e.area] + " " + d.outlet}), el("td", {class:"nw", text: d.by || "–"}),
       el("td", {class:"nw", style: d.att === "unexcused" ? "color:var(--err);font-weight:600" : "", text: d.att === "present" ? "verspätet (alter Baustein)" : ATT_TXT[d.att]}),
+      el("td", {class:"nw", style:"text-align:right", text:String(absAnzahl(e.area, d.att))}),
       el("td", {class:"small", text: nt})]));
   });
   tb.appendChild(body);
@@ -1120,9 +1122,15 @@ function pkgRows(){
     "Tage erfasst":p.slots.filter(s => p.days[s.id] && Object.keys(p.days[s.id]).length).length + "/" + p.slots.length,
     "Stand":savedTxt(p.saved), "Dateien":p.docs.length, "Feedback-Mails":Object.keys(p.fb).length, "Paket-ID":(p.settings && p.settings.paketId) || ""}));
 }
+/* 09.12.2026: gleiche Reihenfolge und Gewichtung wie die Excel-Liste in Teams (Datum, Name, Fach, Art, Anzahl).
+   Anzahl in Lektionen: Absenz Küche 5, Absenz Service 4, Verspätung 1. */
+const ABS_LEKT = {kueche:5, service:4};
+const absAnzahl = (area, att) => (att === "excused" || att === "unexcused") ? (ABS_LEKT[area] || 5) : 1;
 function absExportRows(){
-  return absRows().map(({e, d}) => ({"Datum":dmyy(d.date), "Exam":d.sl.exam ? "ja" : "", "Nachname":e.person.last || "", "Vorname":e.person.first || "", "N°":e.person.nr || "",
-    "Klasse":e.person.klasse || "", "Gruppe":e.person.gruppe || "", "Bereich":AREA[e.area], "Outlet":d.outlet, "Dozent/in":d.by || "", "Art":d.att === "present" ? "verspätet (alter Baustein)" : ATT_TXT[d.att],
+  return absRows().map(({e, d}) => ({"Datum":dmyy(d.date), "Name":[e.person.last, e.person.first].filter(Boolean).join(" ") || e.person.name || "",
+    "Fach":AREA[e.area], "Art":d.att === "present" ? "verspätet (alter Baustein)" : ATT_TXT[d.att], "Anzahl":absAnzahl(e.area, d.att),
+    "Exam":d.sl.exam ? "ja" : "", "Nachname":e.person.last || "", "Vorname":e.person.first || "", "N°":e.person.nr || "",
+    "Klasse":e.person.klasse || "", "Gruppe":e.person.gruppe || "", "Outlet":d.outlet, "Dozent/in":d.by || "",
     "Notiz":d.rec.note && d.rec.note.txt ? d.rec.note.txt : ""}));
 }
 function sheet(rows, cols){
@@ -1132,7 +1140,7 @@ function sheet(rows, cols){
   const rng = XLSX.utils.decode_range(ws["!ref"] || "A1");
   for(let R = 1; R <= rng.e.r; R++) for(let C = 0; C <= rng.e.c; C++){
     const c = ws[XLSX.utils.encode_cell({r:R, c:C})];
-    if(c && c.t === "n" && !/^(N°|Personen|Dateien|Tage|entschuldigt|unentschuldigt|verspätet|Team|Feedback)/.test(keys[C] || "")) c.z = /gerundet/.test(keys[C]) ? "0.0" : "0.00";
+    if(c && c.t === "n" && !/^(N°|Personen|Dateien|Tage|entschuldigt|unentschuldigt|verspätet|Team|Feedback|Anzahl)/.test(keys[C] || "")) c.z = /gerundet/.test(keys[C]) ? "0.0" : "0.00";
   }
   return ws;
 }
